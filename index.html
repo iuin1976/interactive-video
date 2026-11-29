@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>интерактивное видео</title>
+    <title>Интерактивное видео</title>
     <style>
         body {
             font-family: sans-serif;
@@ -17,7 +17,7 @@
         }
         
         .video-container {
-            position: relative; /* Делает контейнер опорной точкой для кнопок */
+            position: relative; /* Опорная точка для кнопок */
             width: 90%;
             max-width: 800px;
             background: #000;
@@ -34,11 +34,20 @@
             border: none;
         }
 
+        /* Контейнер для кнопок, чтобы они были аккуратно сгруппированы */
+        .buttons-group {
+            position: absolute;
+            top: 50%; /* Центрируем группу по вертикали */
+            left: 5%; /* Отступ от левого края (в левой 1/3 части) */
+            transform: translateY(-50%); /* Точное центрирование по вертикали */
+            z-index: 10;
+            display: flex;
+            flex-direction: column; /* Выстраиваем кнопки друг под другом */
+            gap: 15px; /* Расстояние между кнопками */
+        }
+
         /* Общие стили для кнопок поверх видео */
         .overlay-btn {
-            position: absolute;
-            bottom: 15%; /* Отступ снизу, чтобы не перекрывать ползунок перемотки плеера */
-            z-index: 10; /* Кнопки поверх видео */
             padding: 12px 24px;
             background-color: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый фон */
             color: #333;
@@ -49,6 +58,7 @@
             cursor: pointer;
             transition: transform 0.2s, background-color 0.2s;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-align: left; /* Выравнивание текста внутри кнопки */
         }
 
         /* Эффект при наведении мыши */
@@ -57,60 +67,43 @@
             transform: scale(1.05);
         }
 
-        /* Позиционирование каждой кнопки */
-        .btn-left { left: 10%; }
-        .btn-center {
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        /* Исправляем конфликт transform для центральной кнопки при наведении */
-        .btn-center:hover {
-            transform: translateX(-50%) scale(1.05); 
-        }
-        .btn-right { right: 10%; }
-
         /* Адаптация под мобильные телефоны */
         @media (max-width: 600px) {
+            .buttons-group {
+                gap: 8px; /* Уменьшаем отступ между кнопками */
+                left: 3%;
+            }
             .overlay-btn {
                 padding: 8px 16px;
                 font-size: 12px;
-                bottom: 20%;
             }
-            .btn-left { left: 5%; }
-            .btn-right { right: 5%; }
         }
     </style>
 </head>
 <body>
 
-    <h1></h1>
-    <p>Тест интерактивного видео</p>
-
     <div class="video-container">
-        <!-- Плеер VK. Добавлен id="main-video", чтобы мы могли управлять им из JS -->
+        <!-- Главный плеер VK -->
         <iframe id="main-video" src="https://vk.ru/video_ext.php?oid=-15955180&id=456239054&hash=98197308f98df6b8&hd=4&loop=1&autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
         
-        <!-- Три кнопки поверх видео -->
-        <button class="overlay-btn btn-left" onclick="changeVideo('A')">Выбор А</button>
-        <button class="overlay-btn btn-center" onclick="changeVideo('B')">Выбор Б</button>
-        <button class="overlay-btn btn-right" onclick="changeVideo('C')">Выбор В</button>
+        <!-- Блок с кнопками -->
+        <div class="buttons-group">
+            <button class="overlay-btn" onclick="changeVideo('A')">Выбор А</button>
+            <button class="overlay-btn" onclick="changeVideo('B')">Выбор Б</button>
+            <button class="overlay-btn" onclick="changeVideo('C')">Выбор В</button>
+        </div>
     </div>
 
     <!-- Скрипт для переключения видео -->
     <script>
-        // Словарь с ссылками на видео
         const videos = {
-            'A': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239092&hash=5f4d10ad54cc8731&hd=3&loop=1&autoplay=1',
+            'A': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239055&hash=8750bf2e0aa55546&hd=3&loop=1&autoplay=1',
             'B': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239055&hash=8750bf2e0aa55546&hd=3&loop=1&autoplay=1',
             'C': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239052&hash=34b9d5be631e5b2c&hd=3&loop=1&autoplay=1'
         };
 
-        // Функция, которая срабатывает при нажатии на кнопки
         function changeVideo(choice) {
-            // Находим наш iframe на странице
             const player = document.getElementById('main-video');
-            
-            // Меняем его ссылку (src) на ту, что соответствует выбору
             if (videos[choice]) {
                 player.src = videos[choice];
             }
