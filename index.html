@@ -15,7 +15,9 @@
             min-height: 100vh;
             margin: 0;
         }
+        
         .video-container {
+            position: relative; /* Делает контейнер опорной точкой для кнопок */
             width: 90%;
             max-width: 800px;
             background: #000;
@@ -23,6 +25,7 @@
             overflow: hidden;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
+        
         /* Соотношение сторон 16:9 */
         .video-container iframe {
             width: 100%;
@@ -30,21 +33,76 @@
             display: block;
             border: none;
         }
+
+        /* Общие стили для кнопок поверх видео */
+        .overlay-btn {
+            position: absolute;
+            bottom: 15%; /* Отступ снизу, чтобы не перекрывать ползунок перемотки плеера */
+            z-index: 10; /* Кнопки поверх видео */
+            padding: 12px 24px;
+            background-color: rgba(255, 255, 255, 0.9); /* Полупрозрачный белый фон */
+            color: #333;
+            border: 2px solid #333;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Эффект при наведении мыши */
+        .overlay-btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Позиционирование каждой кнопки */
+        .btn-left {
+            left: 10%;
+        }
+        .btn-center {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Исправляем конфликт transform для центральной кнопки при наведении */
+        .btn-center:hover {
+            transform: translateX(-50%) scale(1.05); 
+        }
+        .btn-right {
+            right: 10%;
+        }
+
+        /* Адаптация под мобильные телефоны */
+        @media (max-width: 600px) {
+            .overlay-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                bottom: 20%;
+            }
+            .btn-left { left: 5%; }
+            .btn-right { right: 5%; }
+        }
     </style>
 </head>
 <body>
 
     <h1>Привет, GitHub Pages!</h1>
-    <p>Это тест встраивания видео с VK Video.</p>
+    <p>Тест интерактивного видео (VK Video).</p>
 
     <div class="video-container">
-        <!-- Код вставки из VK -->
-       <iframe src="https://vk.ru/video_ext.php?oid=-15955180&id=456239054&hash=98197308f98df6b8&hd=4&loop=1&autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+        <!-- Плеер VK -->
+        <iframe src="https://vk.ru/video_ext.php?oid=-15955180&id=456239054&hash=98197308f98df6b8&hd=4&loop=1&autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+        
+        <!-- Три кнопки поверх видео -->
+        <button class="overlay-btn btn-left" onclick="alert('Выбрано: Вариант A')">Выбор А</button>
+        <button class="overlay-btn btn-center" onclick="alert('Выбрано: Вариант Б')">Выбор Б</button>
+        <button class="overlay-btn btn-right" onclick="alert('Выбрано: Вариант В')">Выбор В</button>
     </div>
 
-    <!-- Здесь позже можно добавить кнопки для интерактивности -->
+    <!-- Тестовая кнопка внизу страницы -->
     <div style="margin-top: 20px;">
-        <button onclick="alert('Кнопка работает!')">Тестовая кнопка</button>
+        <button onclick="alert('Нижняя кнопка работает!')">Тестовая кнопка страницы</button>
     </div>
 
 </body>
