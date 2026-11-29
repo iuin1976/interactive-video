@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё интерактивное видео</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .video-container {
+            width: 90%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        /* Соотношение сторон 16:9 */
+        .video-container iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Привет, GitHub Pages!</h1>
+    <p>Это тест встраивания видео с Rutube.</p>
+
+    <div class="video-container">
+        <!-- ВАЖНО: Замените ссылку в src на ваш реальный код вставки из Rutube -->
+        <!-- Чтобы получить код: на Rutube нажмите "Поделиться" -> "Код вставки плеера" -->
+        <iframe 
+            src="https://rutube.ru/video/1c8553db1cf1a0d13877870555c1793b/?r=wd" 
+            allow="clipboard-write; autoplay"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- Здесь позже можно добавить кнопки для интерактивности -->
+    <div style="margin-top: 20px;">
+        <button onclick="alert('Кнопка работает!')">Тестовая кнопка</button>
+    </div>
+
+</body>
+</html>
