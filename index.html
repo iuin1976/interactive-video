@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моё интерактивное видео</title>
+    <title>интерактивное видео</title>
     <style>
         body {
             font-family: sans-serif;
@@ -58,9 +58,7 @@
         }
 
         /* Позиционирование каждой кнопки */
-        .btn-left {
-            left: 10%;
-        }
+        .btn-left { left: 10%; }
         .btn-center {
             left: 50%;
             transform: translateX(-50%);
@@ -69,9 +67,7 @@
         .btn-center:hover {
             transform: translateX(-50%) scale(1.05); 
         }
-        .btn-right {
-            right: 10%;
-        }
+        .btn-right { right: 10%; }
 
         /* Адаптация под мобильные телефоны */
         @media (max-width: 600px) {
@@ -87,23 +83,39 @@
 </head>
 <body>
 
-    <h1>Привет, GitHub Pages!</h1>
-    <p>Тест интерактивного видео (VK Video).</p>
+    <h1></h1>
+    <p>Тест интерактивного видео</p>
 
     <div class="video-container">
-        <!-- Плеер VK -->
-        <iframe src="https://vk.ru/video_ext.php?oid=-15955180&id=456239054&hash=98197308f98df6b8&hd=4&loop=1&autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
+        <!-- Плеер VK. Добавлен id="main-video", чтобы мы могли управлять им из JS -->
+        <iframe id="main-video" src="https://vk.ru/video_ext.php?oid=-15955180&id=456239054&hash=98197308f98df6b8&hd=4&loop=1&autoplay=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" frameborder="0" allowfullscreen></iframe>
         
         <!-- Три кнопки поверх видео -->
-        <button class="overlay-btn btn-left" onclick="alert('Выбрано: Вариант A')">Выбор А</button>
-        <button class="overlay-btn btn-center" onclick="alert('Выбрано: Вариант Б')">Выбор Б</button>
-        <button class="overlay-btn btn-right" onclick="alert('Выбрано: Вариант В')">Выбор В</button>
+        <button class="overlay-btn btn-left" onclick="changeVideo('A')">Выбор А</button>
+        <button class="overlay-btn btn-center" onclick="changeVideo('B')">Выбор Б</button>
+        <button class="overlay-btn btn-right" onclick="changeVideo('C')">Выбор В</button>
     </div>
 
-    <!-- Тестовая кнопка внизу страницы -->
-    <div style="margin-top: 20px;">
-        <button onclick="alert('Нижняя кнопка работает!')">Тестовая кнопка страницы</button>
-    </div>
+    <!-- Скрипт для переключения видео -->
+    <script>
+        // Словарь с ссылками на видео
+        const videos = {
+            'A': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239092&hash=5f4d10ad54cc8731&hd=3&loop=1&autoplay=1',
+            'B': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239055&hash=8750bf2e0aa55546&hd=3&loop=1&autoplay=1',
+            'C': 'https://vkvideo.ru/video_ext.php?oid=-15955180&id=456239052&hash=34b9d5be631e5b2c&hd=3&loop=1&autoplay=1'
+        };
+
+        // Функция, которая срабатывает при нажатии на кнопки
+        function changeVideo(choice) {
+            // Находим наш iframe на странице
+            const player = document.getElementById('main-video');
+            
+            // Меняем его ссылку (src) на ту, что соответствует выбору
+            if (videos[choice]) {
+                player.src = videos[choice];
+            }
+        }
+    </script>
 
 </body>
 </html>
